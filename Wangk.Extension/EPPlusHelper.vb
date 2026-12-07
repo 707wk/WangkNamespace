@@ -23,7 +23,8 @@ Public Module EPPlusHelper
     ''' <remarks>
     ''' 列标题包含 % 的浮点列按百分比格式显示, 包含 明细 的文本列自动换行.
     ''' 文本列内容中换行符之后仍有非空白内容时, 该列自动换行.
-    ''' 空值单元格写入 / 并居中.
+    ''' 数据单元格默认垂直居中.
+    ''' 空值单元格写入 / 并水平居中.
     ''' 数据说明行按数据列合并, 用于横跨表格显示长文本.
     ''' 列宽换算基准固定设为 Calibri, 与 EPPlus 7 的默认主题保持一致.
     ''' 仅当 fontName 与基准字体不同时才额外设置单元格显示字体, 避免重复定义.
@@ -70,6 +71,7 @@ Public Module EPPlusHelper
         CreateSheetColumns(sheet, rowIndex, reader)
 
         ' 填充数据
+        Dim firstDataRow = rowIndex + 1
         Dim hasLineBreak As Boolean() = If(reader.FieldCount > 0, New Boolean(reader.FieldCount - 1) {}, New Boolean() {})
         While reader.Read()
             rowIndex += 1
@@ -88,6 +90,11 @@ Public Module EPPlusHelper
                 End If
             Next
         End While
+
+        ' 数据单元格默认垂直居中
+        If reader.FieldCount > 0 AndAlso rowIndex >= firstDataRow Then
+            sheet.Cells(firstDataRow, 1, rowIndex, reader.FieldCount).Style.VerticalAlignment = ExcelVerticalAlignment.Center
+        End If
 
         ' 换行符后仍有内容的文本列自动换行, 避免内容被固定列宽截断
         For i = 1 To hasLineBreak.Length
