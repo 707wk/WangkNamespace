@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.Linq;
@@ -14,21 +14,31 @@ namespace Wangk.Base
     /// </summary>
     public class OracleSQLHelper
     {
-        #region Oracle SQL 安全性验证
+        #region 只读 SQL 安全性验证
         /// <summary>
-        /// Oracle SQL 安全性验证
+        /// Oracle 只读 SQL 安全性验证
         /// </summary>
-        public static void ValidateSQLSafety(string sql)
+        /// <remarks>
+        /// 按关键字判断是否包含不安全操作
+        /// </remarks>
+        /// <param name="sql">待校验的 SQL 语句</param>
+        public static void ValidateReadOnlySql(string sql)
         {
             if (sql.Length > 64 * 1024)
             {
-                throw new System.Exception("SQL语句过长");
+                throw new Exception("SQL语句过长");
             }
 
             var dangerousPatterns = new[]
             {
-                @"\b(INSERT|UPDATE|DELETE|DROP|CREATE|ALTER|TRUNCATE)\b",
-                @"\b(EXEC|EXECUTE|xp_cmdshell)\b"
+                @"\b(INSERT|UPDATE|DELETE|MERGE|UPSERT|DROP|CREATE|ALTER|TRUNCATE|RENAME|FLASHBACK|PURGE)\b",
+                @"\b(EXEC|EXECUTE|xp_cmdshell|CALL)\b",
+                @"\b(GRANT|REVOKE|DENY)\b",
+                @"\b(BACKUP|RESTORE|SHUTDOWN|KILL|DBCC|CHECKPOINT|RECONFIGURE)\b",
+                @"\b(OPENROWSET|OPENQUERY|OPENDATASOURCE|BULK|WRITETEXT|UPDATETEXT|READTEXT)\b",
+                @"\b(INTO|WAITFOR|COMMIT|ROLLBACK|SAVEPOINT|BEGIN|DECLARE|SET|LOCK|UPDLOCK|XLOCK|TABLOCKX)\b",
+                @"\b(NEXTVAL)\b",
+                @"\b(DBMS_\w+|UTL_\w+|HTTPURITYPE)\b"
             };
 
             var upperSql = sql.ToUpper();
@@ -37,7 +47,7 @@ namespace Wangk.Base
             {
                 if (Regex.IsMatch(upperSql, pattern, RegexOptions.IgnoreCase))
                 {
-                    throw new System.Exception("SQL语句包含不安全操作");
+                    throw new Exception("SQL语句包含不安全操作");
                 }
             }
         }
