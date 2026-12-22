@@ -6,14 +6,14 @@
         <Company>GT-Soft Studio</Company>
         <Copyright>Copyright © GT-Soft Studio</Copyright>
         <OutputPath>..\DLL\</OutputPath>
-        <FileVersion>1.0.2612.120</FileVersion>
+        <FileVersion>1.0.2612.123</FileVersion>
         <GenerateDocumentationFile>True</GenerateDocumentationFile>
     </PropertyGroup>
 
     <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|AnyCPU'" />
 
     <ItemGroup>
-        <PackageReference Include="EPPlus" Version="8.7.2" />
+        <PackageReference Include="EPPlus" Version="8.7.4" />
     </ItemGroup>
 
 </Project>

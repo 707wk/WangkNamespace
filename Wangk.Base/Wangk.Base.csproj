@@ -7,13 +7,13 @@
         <Company>GT-Soft Studio</Company>
         <OutputPath>..\DLL\</OutputPath>
         <BaseOutputPath></BaseOutputPath>
-        <FileVersion>1.0.2612.128</FileVersion>
+        <FileVersion>1.0.2612.131</FileVersion>
         <PackageOutputPath></PackageOutputPath>
     </PropertyGroup>
 
     <ItemGroup>
       <PackageReference Include="System.ComponentModel.Annotations" Version="5.0.0" />
-      <PackageReference Include="System.Text.Json" Version="10.0.14" />
+      <PackageReference Include="System.Text.Json" Version="10.0.16" />
     </ItemGroup>
 
 </Project>
