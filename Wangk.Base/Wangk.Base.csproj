@@ -7,7 +7,7 @@
         <Company>GT-Soft Studio</Company>
         <OutputPath>..\DLL\</OutputPath>
         <BaseOutputPath></BaseOutputPath>
-        <FileVersion>1.0.2612.131</FileVersion>
+        <FileVersion>1.0.2612.133</FileVersion>
         <PackageOutputPath></PackageOutputPath>
     </PropertyGroup>
 
